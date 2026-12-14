@@ -1,3 +1,9 @@
 # Dilini Perera | Aspiring Systems Analyst
 
-A responsive personal profile with a portrait and contact links. Open index.html in any browser. Keep assets/portrait.jpg beside the source files in its assets folder.
+A responsive portfolio for internships in systems analysis. Open index.html in a browser. No dependencies or build tools are needed.
+
+## Features
+
+- Redesign the homepage with navy styling and an interactive portrait
+
+Built with HTML, CSS and JavaScript. Personal materials supplied by Dilini Perera. AI assistance supported code and testing.

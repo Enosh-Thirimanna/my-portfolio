@@ -1,0 +1,124 @@
+// Mobile navigation and keyboard dismissal.
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('nav');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.textContent = open ? '×' : 'Menu';
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') !== 'true');
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menu.focus();
+  }
+});
+const sections = [...document.querySelectorAll('section')];
+function highlight() {
+  const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const current = bottom ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top <= 115).pop();
+  for (const link of nav.children) {
+    if (link.hash === '#' + current?.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('scroll', highlight, {passive:true});
+highlight();
+
+// Scroll feedback without hiding content when animations are disabled.
+const progress = document.querySelector('#progress');
+const topLink = document.querySelector('#top');
+function trackScroll() {
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = 'scaleX(' + (distance > 0 ? scrollY / distance : 0) + ')';
+  topLink.hidden = scrollY < 500;
+}
+window.addEventListener('scroll', trackScroll, {passive:true});
+window.addEventListener('resize', trackScroll);
+trackScroll();
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('arrive');
+        reveal.unobserve(entry.target);
+      }
+    }
+  });
+  sections.forEach(section => reveal.observe(section));
+}
+
+// Decorative contour lines respond to the pointer and page position.
+// Draw on demand, with no continuous animation while the page is idle.
+const canvas = document.querySelector('#landscape');
+const pen = canvas.getContext('2d');
+const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+let x = 0, y = 0, targetX = 0, targetY = 0, pending = false;
+function schedule() {
+  if (!pending) requestAnimationFrame(draw);
+  pending = true;
+}
+function draw() {
+  pending = false;
+  const width = innerWidth, height = innerHeight;
+  const scale = Math.min(devicePixelRatio, 1.5);
+  if (canvas.width !== Math.round(width*scale) || canvas.height !== Math.round(height*scale)) {
+    canvas.width = Math.round(width*scale);
+    canvas.height = Math.round(height*scale);
+  }
+  pen.setTransform(scale,0,0,scale,0,0);
+  pen.clearRect(0,0,width,height);
+  x += (targetX-x)*0.1;
+  y += (targetY-y)*0.1;
+  const phase = quiet.matches ? 0 : scrollY/780 + x;
+  const dark = document.documentElement.dataset.theme === 'dark';
+  pen.strokeStyle = dark ? '#719dff19' : '#627bc81a';
+  pen.lineWidth = 0.85;
+  for (let side of [-1,1]) {
+    const cx = side < 0 ? -width*.08 : width*1.09;
+    const cy = height*(side < 0 ? .73 : .26) + 32*Math.sin(phase) + (quiet.matches ? 0 : y*30);
+    for (let i=0;i<9;i++) {
+      pen.beginPath();
+      pen.ellipse(cx,cy, width*(.14+i*.009),height*(.29+i*.012),side*.46+.08*Math.cos(phase),0,Math.PI*2);
+      pen.stroke();
+      if (i === 4 && width > 650) {
+        const t = (side < 0 ? 0 : Math.PI) + Math.sin(phase)*0.35;
+        pen.save();
+        pen.translate(cx,cy);
+        pen.rotate(side*.46+.08*Math.cos(phase));
+        pen.fillStyle = dark ? '#6ae8ff55' : '#726ada45';
+        pen.beginPath();
+        pen.arc(width*(.14+i*.009)*Math.cos(t),height*(.29+i*.012)*Math.sin(t),3,0,Math.PI*2);
+        pen.fill();
+        pen.restore();
+      }
+    }
+  }
+  if (Math.abs(x-targetX)+Math.abs(y-targetY)>.005) schedule();
+}
+window.addEventListener('pointermove', e => {
+  if (quiet.matches || e.pointerType !== 'mouse') return;
+  targetX = e.clientX/innerWidth-.5;
+  targetY = e.clientY/innerHeight-.5;
+  schedule();
+},{passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('scroll',()=>{ if (!quiet.matches) schedule(); },{passive:true});
+quiet.addEventListener('change',schedule);
+new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+schedule();
+
+// Restrict parallax to the decorative ring. Keep all text stationary.
+const portrait = document.querySelector('.portrait');
+portrait.onpointermove = e => {
+  if (quiet.matches || e.pointerType !== 'mouse') return;
+  const box = portrait.getBoundingClientRect();
+  portrait.style.setProperty('--dx', ((e.clientX-box.left)/box.width-.5)*16+'px');
+  portrait.style.setProperty('--dy', ((e.clientY-box.top)/box.height-.5)*16+'px');
+};
+portrait.onpointerleave = () => {
+  portrait.style.removeProperty('--dx');
+  portrait.style.removeProperty('--dy');
+};
