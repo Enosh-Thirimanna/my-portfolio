@@ -26,6 +26,15 @@ function highlight() {
 }
 window.addEventListener('scroll', highlight, {passive:true});
 highlight();
+for (const trigger of document.querySelectorAll('[data-details]')) {
+  const panel = document.getElementById(trigger.dataset.details);
+  trigger.onclick = () => {
+    panel.showModal();
+    panel.scrollTop = 0;
+  };
+  panel.querySelector('.close').onclick = () => panel.close();
+}
+
 // Scroll feedback without hiding content when animations are disabled.
 const progress = document.querySelector('#progress');
 const topLink = document.querySelector('#top');
@@ -59,6 +68,42 @@ schools.forEach(button => button.onclick = () => {
     document.getElementById(item.dataset.school).hidden = item !== button;
   }
 });
+const skillButtons = document.querySelectorAll('[data-skill]');
+skillButtons.forEach(button => button.onclick = () => {
+  activate(button, skillButtons);
+  const info = button.dataset;
+  document.querySelector('#category').textContent = info.category;
+  document.querySelector('#skillName').textContent = info.skill;
+  document.querySelector('#skillText').textContent = info.text;
+  document.querySelector('#context').textContent = info.context;
+  document.querySelector('.example').getAnimations().forEach(animation => animation.cancel());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('.example').animate([{opacity:.5},{opacity:1}],{duration:260});
+  }
+});
+skillButtons[0].click();
+const zoom = document.querySelector('#zoom');
+const frame = document.querySelector('.scrollImage');
+function magnify(on) {
+  frame.classList.toggle('large', on);
+  zoom.setAttribute('aria-pressed',String(on));
+  zoom.textContent = on ? 'Fit image' : 'Zoom in';
+  frame.scrollTo(0,0);
+}
+zoom.onclick = () => magnify(!frame.classList.contains('large'));
+document.querySelector('#certificate').onclose = () => magnify(false);
+document.querySelector('#codeCopy').onclick = async () => {
+  const code = document.querySelector('code');
+  const note = document.querySelector('#codeStatus');
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    note.textContent = 'Copied';
+  } catch {
+    window.getSelection().selectAllChildren(code);
+    note.textContent = 'Selected for copying';
+  }
+};
+
 // Reveal updated information when the corresponding panel is below the fold.
 for (const control of document.querySelectorAll('[data-skill],[data-school]')) {
   control.addEventListener('click', () => {
