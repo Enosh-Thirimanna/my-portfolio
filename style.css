@@ -84,6 +84,55 @@ footer{justify-content:space-between;padding:32px 0;font-size:14px}
 #top{position:fixed;right:16px;bottom:16px;z-index:2;box-shadow:0 4px 22px #09282622;background:var(--ink);color:var(--bg);font:bold 14px Arial}
 .hero h1{max-width:5ch}
 figure:before{content:'';position:absolute;inset:-12px 12px 12px -12px;border:1px solid var(--accent);border-radius:48% 48% 18px 18px;z-index:-1}
+.journey,.bench,.credential{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:stretch;margin-top:32px}
+.timeline{display:grid;position:relative;gap:12px;padding-left:28px}
+.timeline:before{content:'';position:absolute;left:6px;top:16%;bottom:16%;border-left:2px solid var(--line)}
+.timeline button,.tools button,.example,.credential{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.timeline button{padding:16px 20px;text-align:left;position:relative;font-size:15px}
+.timeline button:before{content:'';position:absolute;top:46%;left:-30px;width:11px;height:11px;border:2px solid var(--accent);background:var(--bg);border-radius:50%}
+.timeline button[aria-pressed=true]:before{background:var(--accent)}
+.timeline strong{display:block;font-size:19px}
+.timeline button[aria-pressed=true],.tools button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card));box-shadow:inset 0 0 0 1px var(--accent)}
+.feature,.example,.details{padding:clamp(22px,3vw,42px);min-width:0}
+.feature{background:radial-gradient(ellipse at top right,#266250,#103832 62%);color:white;border-radius:24px}
+.feature svg{display:block;color:var(--lime);margin-bottom:25px}
+.feature small,.feature b{color:var(--lime)}
+.feature p{color:#e0eee8}
+.feature h3,.example h3,.details h3{font:normal clamp(28px,3vw,40px)/1.1 Georgia;letter-spacing:-.03em}
+.feature b,.example strong{font-size:15px}
+.bench{grid-template-columns:1.35fr 1fr}
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tools button{display:grid;justify-items:center;align-content:center;padding:18px 6px;font-weight:bold;font-size:15px;gap:8px}
+.tools svg{background:var(--tint);color:#163633;border-radius:13px;padding:10px;width:46px;height:46px}
+.example{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--accent) 13%,var(--card)))}
+.example strong{border-top:1px solid var(--line);padding-top:16px;color:var(--accent)}
+.credential{overflow:hidden;gap:0}
+.paper{position:relative;background:repeating-linear-gradient(135deg,#164839,#164839 1px,#133d34 1px,#133d34 16px);padding:10%;display:grid;place-items:center;align-content:center;gap:28px}
+.paper img{width:100%;box-shadow:0 18px 32px #061b1955;transform:rotate(-3deg);border-radius:4px}
+.paper span{background:var(--lime);color:#103832;border-radius:30px;font-weight:bold;padding:10px 22px}
+.paper:focus-visible{outline-offset:-5px}
+summary{cursor:pointer;font-weight:bold;color:var(--accent);padding:8px 0}
+#certificate{width:min(1000px,96vw);padding:12px}
+.viewer{display:flex;gap:14px;align-items:center;padding-bottom:10px}
+.viewer .close{order:3;margin-left:auto}
+.scrollImage{max-height:68dvh;overflow:auto}
+.scrollImage img{margin:0}
+.scrollImage.large img{width:max(1450px,165%)}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+ .journey,.bench,.credential{grid-template-columns:1fr;gap:18px}
+ .paper{padding:9%}
+ .tools{gap:8px}
+ .tools button{font-size:13px;overflow-wrap:anywhere}
+ .bar{min-height:66px}
+}
+@media(max-width:400px){.tools{grid-template-columns:1fr 1fr}.viewer{font-size:14px;gap:8px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .arrive,dialog[open],.feature div:not([hidden]){animation:enter .38s ease-out}
+ .tools button,.timeline button,.paper img,article{transition:transform .25s ease,box-shadow .25s}
+ @media(hover:hover){.tools button:hover,.timeline button:hover,article:hover{transform:translateY(-4px);box-shadow:0 12px 26px #123a3014}.paper:hover img{transform:rotate(0) scale(1.04)}}
+}
 @media(max-width:850px){#top{display:none}}
 
 /* Page atmosphere and responsive surfaces */

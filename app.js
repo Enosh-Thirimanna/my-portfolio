@@ -26,7 +26,6 @@ function highlight() {
 }
 window.addEventListener('scroll', highlight, {passive:true});
 highlight();
-
 // Scroll feedback without hiding content when animations are disabled.
 const progress = document.querySelector('#progress');
 const topLink = document.querySelector('#top');
@@ -48,6 +47,25 @@ if ('IntersectionObserver' in window) {
     }
   });
   sections.forEach(section => reveal.observe(section));
+}
+// STAGE2
+function activate(button, group) {
+  for (const item of group) item.setAttribute('aria-pressed', String(item === button));
+}
+const schools = document.querySelectorAll('[data-school]');
+schools.forEach(button => button.onclick = () => {
+  activate(button, schools);
+  for (const item of schools) {
+    document.getElementById(item.dataset.school).hidden = item !== button;
+  }
+});
+// Reveal updated information when the corresponding panel is below the fold.
+for (const control of document.querySelectorAll('[data-skill],[data-school]')) {
+  control.addEventListener('click', () => {
+    if (innerWidth > 850) return;
+    const panel = document.querySelector(control.dataset.skill ? '.example' : '.feature');
+    if (panel.getBoundingClientRect().bottom > innerHeight) panel.scrollIntoView({block:'nearest'});
+  });
 }
 
 // Decorative contour lines respond to the pointer and page position.
