@@ -8,5 +8,6 @@ A responsive portfolio for internships in systems analysis. Open index.html in a
 - Add profile and interactive education timeline
 - Add illustrated skills and certificate verification
 - Add searchable projects and combined filters
+- Add detailed case studies and swipe galleries
 
 Built with HTML, CSS and JavaScript. Personal materials supplied by Dilini Perera. AI assistance supported code and testing.

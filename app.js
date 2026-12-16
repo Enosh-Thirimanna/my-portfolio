@@ -55,6 +55,20 @@ document.querySelector('#reset').onclick = () => {
   query.focus();
 };
 filterWork();
+// A horizontal swipe is an alternative to the previous and next controls.
+for (const panel of document.querySelectorAll('article dialog')) {
+  let start;
+  panel.addEventListener('touchstart',e => {
+    start = e.target.matches('img') && e.touches.length === 1 ? e.touches[0] : null;
+  },{passive:true});
+  panel.addEventListener('touchend',e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.5) panel.querySelector(dx<0 ? '.next' : '.previous').click();
+  });
+}
 for (const trigger of document.querySelectorAll('[data-details]')) {
   const panel = document.getElementById(trigger.dataset.details);
   trigger.onclick = () => {
@@ -132,6 +146,26 @@ document.querySelector('#codeCopy').onclick = async () => {
     note.textContent = 'Selected for copying';
   }
 };
+// STAGE3
+// Keep each gallery independent, including keyboard navigation.
+for (const panel of document.querySelectorAll('article dialog')) {
+  const slides = [...panel.querySelectorAll('img')];
+  const caption = panel.querySelector('.caption');
+  let index = 0;
+  function show(step) {
+    index = (index + step + slides.length) % slides.length;
+    slides.forEach((photo,i) => photo.hidden = i !== index);
+    caption.textContent = (index + 1) + ' / ' + slides.length + ' · ' + slides[index].alt;
+  }
+  panel.querySelector('.previous').onclick = () => show(-1);
+  panel.querySelector('.next').onclick = () => show(1);
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(1);
+    if (e.key === 'ArrowLeft') show(-1);
+  });
+  show(0);
+}
+
 // Reveal updated information when the corresponding panel is below the fold.
 for (const control of document.querySelectorAll('[data-skill],[data-school]')) {
   control.addEventListener('click', () => {
