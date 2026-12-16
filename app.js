@@ -26,6 +26,35 @@ function highlight() {
 }
 window.addEventListener('scroll', highlight, {passive:true});
 highlight();
+// DAY3
+// Filter the three case studies by framework and search terms together.
+const filters = document.querySelectorAll('[data-filter]');
+const query = document.querySelector('#findProject');
+const projects = [...document.querySelectorAll('[data-stack]')];
+function filterWork() {
+  const selected = document.querySelector('[data-filter][aria-pressed=true]').dataset.filter;
+  const words = query.value.trim().toLowerCase().split(/\s+/);
+  let matches = 0;
+  for (const card of projects) {
+    const text = card.textContent.toLowerCase();
+    const visible = (selected === 'All' || selected === card.dataset.stack) && words.every(word => text.includes(word));
+    card.hidden = !visible;
+    if (visible) matches++;
+  }
+  document.querySelector('#result').textContent = matches ? matches + ' of 3 projects' : 'No matches. Try another keyword.';
+  document.querySelector('#reset').hidden = selected === 'All' && !query.value;
+}
+filters.forEach(filter => filter.onclick = () => {
+  filters.forEach(item => item.setAttribute('aria-pressed', String(item === filter)));
+  filterWork();
+});
+query.oninput = filterWork;
+document.querySelector('#reset').onclick = () => {
+  query.value = '';
+  filters[0].click();
+  query.focus();
+};
+filterWork();
 for (const trigger of document.querySelectorAll('[data-details]')) {
   const panel = document.getElementById(trigger.dataset.details);
   trigger.onclick = () => {
@@ -103,7 +132,6 @@ document.querySelector('#codeCopy').onclick = async () => {
     note.textContent = 'Selected for copying';
   }
 };
-
 // Reveal updated information when the corresponding panel is below the fold.
 for (const control of document.querySelectorAll('[data-skill],[data-school]')) {
   control.addEventListener('click', () => {
