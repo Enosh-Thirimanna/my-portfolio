@@ -77,6 +77,19 @@ for (const trigger of document.querySelectorAll('[data-details]')) {
   };
   panel.querySelector('.close').onclick = () => panel.close();
 }
+// DAY4
+document.querySelector('#copy').onclick = async () => {
+  const address = document.querySelector('.email');
+  const message = document.querySelector('output');
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    message.textContent = 'Email copied.';
+  } catch {
+    window.getSelection().selectAllChildren(address);
+    message.textContent = 'Email selected. Use Copy on your device.';
+  }
+};
+
 // Scroll feedback without hiding content when animations are disabled.
 const progress = document.querySelector('#progress');
 const topLink = document.querySelector('#top');
@@ -164,6 +177,16 @@ for (const panel of document.querySelectorAll('article dialog')) {
   });
   show(0);
 }
+// STAGE4
+const topic = document.querySelector('#topic');
+function draft() {
+  const address = document.querySelector('.email').textContent;
+  document.querySelector('#draft').href = 'mailto:' + address + '?subject=' + encodeURIComponent(topic.value) + '&body=' + encodeURIComponent(document.querySelector('#message').value);
+}
+topic.onchange = draft;
+document.querySelector('#message').oninput = draft;
+draft();
+
 // Reveal updated information when the corresponding panel is below the fold.
 for (const control of document.querySelectorAll('[data-skill],[data-school]')) {
   control.addEventListener('click', () => {
@@ -246,6 +269,37 @@ function scaleCV(large) {
 scaleButton.onclick = () => scaleCV(!viewport.classList.contains('magnified'));
 resume.onclose = () => scaleCV(false);
 
+// Keep drafts in memory only. A visitor can recover the previous text.
+const note = document.querySelector('#message');
+const starter = document.querySelector('#starter');
+const templates = [
+  'Hi Dilini, I’m reaching out about a systems analysis internship at ',
+  'Hi Dilini, I saw your portfolio and would like to discuss ',
+  'Hi Dilini, I have a question about '
+];
+let previous = '';
+function updateNote() {
+  document.querySelector('#remaining').textContent = note.value.length + ' / 600';
+  starter.textContent = note.value ? 'Clear' : previous ? 'Undo clear' : 'Use example';
+  draft();
+}
+starter.onclick = () => {
+  if (note.value) {
+    previous = note.value;
+    note.value = '';
+  } else {
+    note.value = previous || templates[topic.selectedIndex];
+    previous = '';
+  }
+  updateNote();
+  note.focus();
+};
+note.oninput = () => { previous = ''; updateNote(); };
+topic.onchange = () => {
+  if (templates.includes(note.value)) note.value = templates[topic.selectedIndex];
+  updateNote();
+};
+updateNote();
 
 // Restrict parallax to the decorative ring. Keep all text stationary.
 const portrait = document.querySelector('.portrait');
