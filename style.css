@@ -134,6 +134,7 @@ body:has(dialog[open]){overflow:hidden}
  @media(hover:hover){.tools button:hover,.timeline button:hover,article:hover{transform:translateY(-4px);box-shadow:0 12px 26px #123a3014}.paper:hover img{transform:rotate(0) scale(1.04)}}
 }
 article dialog .btn{padding:13px 18px;margin:0}.caption{font-size:15px;color:var(--muted)}
+select{padding:12px;border:1px solid var(--line);color:var(--ink);background:var(--card);font:inherit;border-radius:12px;max-width:100%}
 @media(max-width:850px){#top{display:none}}
 
 /* Page atmosphere and responsive surfaces */

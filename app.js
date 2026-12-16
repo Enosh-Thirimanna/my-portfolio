@@ -77,7 +77,6 @@ for (const trigger of document.querySelectorAll('[data-details]')) {
   };
   panel.querySelector('.close').onclick = () => panel.close();
 }
-
 // Scroll feedback without hiding content when animations are disabled.
 const progress = document.querySelector('#progress');
 const topLink = document.querySelector('#top');
@@ -165,7 +164,6 @@ for (const panel of document.querySelectorAll('article dialog')) {
   });
   show(0);
 }
-
 // Reveal updated information when the corresponding panel is below the fold.
 for (const control of document.querySelectorAll('[data-skill],[data-school]')) {
   control.addEventListener('click', () => {
@@ -234,6 +232,20 @@ window.addEventListener('scroll',()=>{ if (!quiet.matches) schedule(); },{passiv
 quiet.addEventListener('change',schedule);
 new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 schedule();
+
+// One-page PDF preview works even in browsers without a PDF viewer.
+const resume = document.querySelector('#resume');
+const viewport = resume.querySelector('.pageView');
+const scaleButton = document.querySelector('#scaleCV');
+function scaleCV(large) {
+  viewport.classList.toggle('magnified',large);
+  scaleButton.textContent = large ? 'Fit page' : 'Zoom in';
+  scaleButton.setAttribute('aria-pressed',String(large));
+  viewport.scrollTo(0,0);
+}
+scaleButton.onclick = () => scaleCV(!viewport.classList.contains('magnified'));
+resume.onclose = () => scaleCV(false);
+
 
 // Restrict parallax to the decorative ring. Keep all text stationary.
 const portrait = document.querySelector('.portrait');
