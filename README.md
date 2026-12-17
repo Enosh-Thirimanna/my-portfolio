@@ -1,66 +1,314 @@
-# Dilini Perera | Aspiring Systems Analyst
+Dilini Perera | Aspiring Systems Analyst
 
-[Live portfolio](https://tharushikanp.github.io/my-portfolio/) · [GitHub profile](https://github.com/tharushikanp) · [LinkedIn](https://www.linkedin.com/in/dilini-tharushika-43618836a/)
+Live portfolio · Selected work · CV · LinkedIn
 
-I study Information and Communication Technology at the University of Vavuniya. This portfolio explains how I approach requirements, model workflows and contribute to web applications. Each case study connects a problem to my contribution, screenshots and source code.
+I’m an ICT undergraduate at the University of Vavuniya. I’m interested in the decisions behind an interface. For example, when a patient requests an appointment, who can confirm it, and what should each person see while it is pending? My portfolio shows how I turn questions like these into requirements, workflows and web applications.
 
-## Explore the portfolio
+This project was developed for TICT2252 — System Analysis and Design, Department of ICT, Faculty of Technological Studies, University of Vavuniya.
 
-- **Home and About** introduce my career goals and explain the hospital booking workflow.
-- **Education and Skills** connect academic milestones and nine skills to practical examples.
-- **Professional learning** includes two original credentials with separate zoom and download controls.
-- **Projects** supports keyword search, framework filters and a reset option. Open a case study to browse its screenshots.
-- **CV** includes a zoomable preview and the original PDF.
-- **Contact** lets visitors copy my email address or compose a message in their own email application. The site does not send or store messages on a server.
+1. Explore the portfolio
 
-## Selected work
+Section
 
-| Project | Problem and contribution | Technologies |
-| --- | --- | --- |
-| [Campus Connect](https://github.com/tharushikanp/campus-connect) | Students needed one place to find events and study groups. I helped define permissions, registration steps and the database. | Python, Flask, SQLite |
-| [Hospital Appointments](https://github.com/tharushikanp/hospital-appointment-system) | Manual scheduling made requests difficult to track. I modelled patient and doctor roles and contributed to the booking workflow. | Python, Flask, SQLite |
-| [Eventify](https://github.com/tharushikanp/Eventify) | Organisers needed to connect registrations and tickets. I contributed to the interface, APIs, authentication and database integration. | React, Node.js, Express, MySQL |
+What you can do
 
-## Education and credentials
+About
 
-| Credential | Institution | Award or issue date |
-| --- | --- | --- |
-| [Diploma in English Language and Literature](assets/aquinas-diploma.webp) | Aquinas College of Higher Studies, Sri Lanka | 6 June 2026 |
-| [Python for Beginners participation certificate](assets/python.webp) | University of Moratuwa, Sri Lanka | 20 June 2026 |
+Follow my approach to a hospital booking workflow, from understanding roles to connecting a form to a database.
 
-The Aquinas education entry shows the study period. The diploma image records the award date. The Python credential has an [issuer verification page](https://open.uom.lk/lms/mod/customcert/verify_certificate.php?code=yBr7tDHnuP&qrcode=1).
+Education
 
-## Run locally
+Select an academic milestone to see the institution, study period and course details.
 
-Download the repository ZIP, extract it and open index.html. Keep the original directory structure. For a local HTTP preview on Windows with Python installed, open CMD in the folder containing index.html and run
+Skills
 
-```bat
+Choose one of nine skills to see a practical example and the project where I applied it.
+
+Professional learning
+
+Preview, enlarge or download the English diploma and Python certificate.
+
+Projects
+
+Filter by framework, search by keyword and open a case study with screenshots and a source link.
+
+CV
+
+Preview the résumé, zoom in or download the original PDF.
+
+Contact
+
+Copy my email address, visit my profiles or prepare a draft in your email application.
+
+2. Selected projects
+
+Project
+
+Problem and my contribution
+
+Technologies
+
+Campus Connect
+
+Students needed one place to discover events and study groups. I mapped permissions and registration steps, helped design the database and contributed to implementation and testing.
+
+Python, Flask, SQLite
+
+Hospital Appointments
+
+Manual scheduling made requests hard to track. I analysed patient and doctor roles, documented the process in UML and helped build the booking workflow.
+
+Python, Flask, SQLite
+
+Eventify
+
+Organisers needed to connect registrations, bookings and tickets. I contributed to the user interface, REST APIs, authentication and database integration.
+
+React, Node.js, Express, MySQL
+
+Try the project search. Enter hospital to find the appointment system. Select React to see the empty state, then clear the filters to restore all three cards.
+
+3. Education and credentials
+
+I am pursuing a Bachelor of Information and Communication Technology (Honours) at the University of Vavuniya.
+
+Credential
+
+Institution
+
+Date
+
+Diploma in English Language and Literature
+
+Aquinas College of Higher Studies, Sri Lanka
+
+Awarded 6 June 2026
+
+Python for Beginners
+
+University of Moratuwa, Sri Lanka
+
+Participation certificate issued 20 June 2026
+
+The education timeline records the study period. The diploma records the award date. The Python certificate includes an issuer verification link.
+
+4. System analysis and design
+
+The main users are internship recruiters, technical interviewers and academic evaluators. The portfolio owner maintains the content in the repository.
+
+SAD phase
+
+Application to this project
+
+Planning
+
+Define a single place where a reviewer can assess qualifications, project work and contact options.
+
+Analysis
+
+Identify the visitor’s tasks, including finding relevant work, reviewing evidence and obtaining a CV.
+
+Modelling
+
+Represent visitor and owner actions in use cases. Trace the project search, including recovery from an empty result, in an activity diagram.
+
+Design
+
+Map the sections to navigation links and adapt desktop wireframes to a stacked mobile layout.
+
+Implementation
+
+Separate content, presentation and behaviour into HTML, CSS and JavaScript.
+
+Testing
+
+Record expected and actual results, reproduce a keyboard navigation issue and verify the correction.
+
+Deployment
+
+Publish the static files with GitHub Pages and check the public URL while signed out.
+
+The use cases, activity diagram, site map and wireframes are documented in the accompanying SAD report.
+
+5. Technology and interaction design
+
+Layer
+
+Implementation
+
+Structure
+
+Semantic HTML5, section anchors and native dialogs
+
+Presentation
+
+CSS custom properties, Grid, Flexbox, media queries and a navy, purple and cyan palette
+
+Behaviour
+
+Vanilla JavaScript, Canvas, IntersectionObserver, local storage and the Clipboard API
+
+Media
+
+WebP images, inline SVG graphics and a downloadable PDF
+
+Hosting
+
+GitHub Pages from the root of the main branch
+
+The portfolio runs as a static site without a build step, database or application server. The frameworks listed under Selected projects belong to those individual applications.
+
+The header highlights the active section. A compact menu serves smaller screens.
+
+A canvas background and portrait ring respond to movement. Reduced-motion preferences limit decorative animation.
+
+The light or dark theme persists when local storage is available.
+
+The contact panel provides editable examples and an undo option. The visitor reviews and sends the draft through their own email client. If no client is configured, the address can be copied into webmail.
+
+Keyboard and touch controls
+
+Action
+
+Control
+
+Move between links and buttons
+
+Tab or Shift + Tab
+
+Focus project search
+
+Slash (/) outside form fields and dialogs
+
+Browse project screenshots
+
+Left or right arrow, swipe, or Previous and Next
+
+Close a dialog
+
+Escape or the close button
+
+6. Repository structure
+
+Path
+
+Responsibility
+
+index.html
+
+Page content, metadata, project cards, image references and dialogs
+
+style.css
+
+Layout, breakpoints, focus indicators, animation and colour themes
+
+app.js
+
+Navigation, filtering, galleries, credential viewers, CV controls and email drafts
+
+assets/
+
+Portrait, project screenshots, both credentials and the CV preview
+
+assets/icons/
+
+Nine skill illustrations
+
+resume.pdf
+
+Downloadable résumé
+
+TESTING.md
+
+Local test cases, results and improvements
+
+evidence/
+
+Screenshots supporting the recorded tests
+
+7. Local preview
+
+Download the repository ZIP and extract it, or clone the repository.
+
+git clone https://github.com/tharushikanp/my-portfolio.git
+cd my-portfolio
+
+Open index.html directly for a quick preview. For local HTTP testing, run one of the following commands in the directory containing that file.
+
+Windows with the Python launcher
+
 py -m http.server 8000 --bind 127.0.0.1
-```
 
-Visit [localhost](http://127.0.0.1:8000/) and stop the server with Ctrl+C. No database, package installation, API keys or build process are required.
+macOS or Linux with Python 3
 
-## Implementation
+python3 -m http.server 8000 --bind 127.0.0.1
 
-| Path | Purpose |
-| --- | --- |
-| index.html | Semantic sections, project content, navigation and native dialogs |
-| style.css | Responsive layout, navy and light themes, focus and reduced-motion rules |
-| app.js | Menu, search, gallery gestures, credential viewers, saved theme and email draft |
-| assets/ | Portrait, credentials, CV preview, skill icons and project images |
-| resume.pdf | Downloadable CV |
-| TESTING.md and evidence/ | Local test results, issue reproduction and screenshots |
+Visit the local site and press Ctrl+C in the terminal to stop the server. Python is optional and is used only for local preview.
 
-## Accessibility and controls
+8. Image performance
 
-Use Tab to move between controls and Escape to close a dialog. Press / outside text fields to focus project search. Use the arrow keys or swipe to move between project images. The theme choice is stored locally when supported. A copy fallback selects the email address when clipboard access is unavailable.
+The hero portrait is preloaded. Images below the opening section and inside dialogs use native lazy loading and asynchronous decoding. Project images use WebP, with lossless encoding for the CV preview and several interface screenshots. The PDF and credential originals remain unchanged.
 
-## Deployment and maintenance
+Measurement
 
-The publishing target is the root of main on GitHub Pages. Keep index.html at the repository root and preserve filename case. After a deployment, check the Actions run, open the public site in a signed-out browser, and test the CV, both credentials, project links and contact controls. Record the browser, date, observed behaviour and any corrections separately from local tests.
+Baseline
 
-When the CV changes, replace both resume.pdf and assets/resume-preview.png. Confirm permission to publish personal information, images and contact details. Keep project descriptions and repository links current.
+Optimised
 
-## Credits
+Reduction
 
-Portfolio materials, portrait, skill illustrations, project images and qualifications were supplied for Dilini Perera. The Eventify sign-in view was captured from the linked project frontend. The credentials belong to their respective issuers. OpenAI ChatGPT assisted with implementation, documentation and automated local testing.
+Referenced image set in the packaged assets folder
+
+7,782,620 B
+
+1,245,750 B
+
+84.0%
+
+Initial asset requests at 390 × 850
+
+4,246,756 B
+
+334,040 B
+
+92.1%
+
+Initial asset requests at 1366 × 850
+
+4,246,756 B
+
+383,592 B
+
+91.0%
+
+These are local Chromium 131 measurements. Each run used a fresh browser context and a local HTTP server. Before scrolling, the test summed Resource Timing encoded body sizes for requests under assets/. The figures measure bytes, not elapsed load time. Browser prefetch behaviour, cache state and network conditions affect live results.
+
+9. Testing and improvements
+
+The test record includes local checks and screenshots. A keyboard test revealed that the mobile menu stayed open when focus moved to the theme button. The focus handler now closes the menu when focus leaves the navigation and toggle.
+
+Before the fix · After the fix · Diploma card · Mobile diploma viewer
+
+The optimised package was checked in Chromium at 320, 390, 768, 1024 and 1366 CSS pixels. The checks covered page width, internal anchors, diploma download integrity, independent certificate zoom, search reset and project galleries. Additional checks at 390 and 1366 pixels covered image decoding, CV zoom and theme persistence. Physical-device and public-site checks should be recorded separately.
+
+10. Deployment and maintenance
+
+Keep index.html, style.css, app.js, resume.pdf and the asset directories at the repository root on main.
+
+In Settings → Pages, select Deploy from a branch, then main and / (root). Save the configuration.
+
+Check the deployment run in Actions and open the published portfolio in a signed-out browser.
+
+Check the portrait, all project galleries, certificate downloads, external links and the CV after each release.
+
+Use relative paths and preserve filename case. When replacing the CV, update both resume.pdf and assets/resume-preview.webp. Keep the Python skill icon in assets/icons/ separate from the certificate in assets/. Check permission to publish personal details and third-party materials before adding files.
+
+11. Author and credits
+
+Dilini Perera
+ICT Undergraduate · Faculty of Technological Studies · University of Vavuniya
+Email · LinkedIn · GitHub
+
+The portrait, CV, credentials, skill images and project materials were supplied for this portfolio. The Eventify sign-in view was captured from the linked project frontend. Credential images identify their issuing institutions. OpenAI ChatGPT assisted with implementation, documentation and automated local testing.
+
+© 2026 Dilini Perera
