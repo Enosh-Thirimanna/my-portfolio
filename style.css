@@ -23,6 +23,7 @@ section{padding:76px 0;border-bottom:1px solid var(--line)}
 .hero,.split{display:grid;grid-template-columns:1.25fr 1fr;gap:7%;align-items:center}
 .hero{padding:clamp(50px,6vw,90px) 0}
 small,.tag{font: bold 12px/1.6 monospace;text-transform:uppercase;letter-spacing:1.4px;color:var(--accent)}
+.section-label{font-size:14px}
 .status{display:inline-flex;gap:10px;align-items:center}
 .status:before{content:'';background:#298762;width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 5px #68b58329;margin-left:5px}
 h1,h2,h3,p{margin:0}
@@ -54,7 +55,7 @@ dialog img{display:block;width:100%;margin:16px 0;border:1px solid var(--line)}
 .close{float:right;position:sticky;top:0;background:var(--card)}
 [hidden]{display:none!important}
 footer{justify-content:space-between;padding:32px 0;font-size:14px}
-.email{font-size:clamp(18px,3vw,38px);overflow-wrap:anywhere}
+.email{font-size:clamp(15px,2.3vw,28px);overflow-wrap:anywhere}
 @media(max-width:1000px){
  #menu{display:block}
  nav{position:absolute;top:100%;left:0;right:0;padding:12px 6%;background:var(--bg);box-shadow:0 14px 22px #102f2c14;display:grid;grid-template-columns:1fr 1fr;gap:5px}
@@ -276,6 +277,9 @@ output{display:block;min-height:28px;color:#d3f77b;font-size:14px}
 .hero h1 em{display:inline}
 .hero h3{font:600 clamp(21px,2vw,28px)/1.35 Arial;letter-spacing:-.035em;color:var(--ink)}
 .hero p{font-size:clamp(17px,1.38vw,20px);line-height:1.65;margin:20px 0;max-width:44ch}
+#hero-typewriter{font-size:clamp(19px,1.6vw,23px)}
+:root:not([data-theme=dark]) #hero-typewriter{color:#503dc1}
+:root[data-theme=dark] #hero-typewriter{color:#6feaff}
 .hero .row svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none}
 .hero .btn{min-height:52px;gap:12px}
 .hero figure{max-width:435px}
@@ -358,6 +362,8 @@ nav a{font-size:14px}
 .hero h1{font:800 clamp(40px,4.2vw,65px)/1.09 Inter,"Segoe UI",Arial,sans-serif;letter-spacing:-.047em;margin:19px 0}
 .hero h1 em,h2 em{font-style:normal;color:var(--accent)}
 .hero h1 em{background:linear-gradient(105deg,#ac8aff,#4ae5ff);background-clip:text;color:transparent}
+.hero h1 .greeting-prefix{font-size:.68em}
+.hero h1 em{font-size:1.15em}
 [data-theme=light] .hero h1 em{background:none;color:#503dc1}
 .hero p{font-size:17px;max-width:47ch;line-height:1.65}
 .hero .status{font:600 14px Arial;letter-spacing:0;text-transform:none;padding:9px 14px;color:var(--ink)}
@@ -406,3 +412,15 @@ h2{font-size:clamp(34px,4vw,54px);line-height:1.12}
  .hero .status{font-size:13px}
 }
 @media(max-width:370px){.hero .btn{font-size:13px}.logo{font-size:11px}.logo small{letter-spacing:.5px}}
+
+/* Keep the entire portrait diploma visible at the default zoom. */
+.aquinas-card{margin-top:24px}
+.aquinas-card .paper{padding:28px;gap:18px}
+.aquinas-card .paper img{width:min(100%,226px);height:auto;aspect-ratio:941/1280;object-fit:contain}
+.feature .diploma-link{background:#fff;color:#152451;border:0}
+#aquinas{padding:12px;width:min(780px,96vw)}
+#aquinas .scrollImage{background:#080f21;border-radius:8px;overscroll-behavior:contain}
+#aquinas .scrollImage img{width:auto;max-width:100%;max-height:67dvh;margin:auto;border:none}
+#aquinas .large img{width:941px;max-width:none;max-height:none}
+#aquinas .viewer{flex-wrap:wrap}
+@media(max-width:440px){.aquinas-card .row .btn{flex-basis:100%}.aquinas-card h3{overflow-wrap:anywhere}}

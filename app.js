@@ -15,6 +15,13 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
+// Tab and Shift+Tab should not leave a floating menu over the next control.
+document.addEventListener('focusin', event => {
+  if (menu.getAttribute('aria-expanded') === 'true' &&
+      event.target !== menu && !nav.contains(event.target)) {
+    setMenu(false);
+  }
+});
 const sections = [...document.querySelectorAll('section')];
 function highlight() {
   const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -151,16 +158,19 @@ skillButtons.forEach(button => button.onclick = () => {
   }
 });
 skillButtons[0].click();
-const zoom = document.querySelector('#zoom');
-const frame = document.querySelector('.scrollImage');
-function magnify(on) {
-  frame.classList.toggle('large', on);
-  zoom.setAttribute('aria-pressed',String(on));
-  zoom.textContent = on ? 'Fit image' : 'Zoom in';
-  frame.scrollTo(0,0);
+// Independent viewers for the landscape certificate and portrait diploma.
+for (const viewer of document.querySelectorAll('#certificate, #aquinas')) {
+  const button = viewer.querySelector('.viewer .btn');
+  const frame = viewer.querySelector('.scrollImage');
+  function setZoom(on) {
+    frame.classList.toggle('large', on);
+    button.setAttribute('aria-pressed', String(on));
+    button.textContent = on ? 'Fit image' : 'Zoom in';
+    frame.scrollTo(0, 0);
+  }
+  button.onclick = () => setZoom(!frame.classList.contains('large'));
+  viewer.addEventListener('close', () => setZoom(false));
 }
-zoom.onclick = () => magnify(!frame.classList.contains('large'));
-document.querySelector('#certificate').onclose = () => magnify(false);
 document.querySelector('#codeCopy').onclick = async () => {
   const code = document.querySelector('code');
   const note = document.querySelector('#codeStatus');
@@ -327,6 +337,19 @@ portrait.onpointerleave = () => {
   portrait.style.removeProperty('--dx');
   portrait.style.removeProperty('--dy');
 };
+
+// Type the hero tagline once, then leave the complete sentence visible.
+const heroTagline = document.querySelector('#hero-typewriter');
+const heroTaglineText = 'Turning user needs into clear system designs.';
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  heroTagline.textContent = heroTaglineText;
+} else {
+  let character = 0;
+  const typing = setInterval(() => {
+    heroTagline.textContent += heroTaglineText[character++];
+    if (character === heroTaglineText.length) clearInterval(typing);
+  }, 45);
+}
 
 // Do not intercept typing inside the email form or an open dialog.
 document.addEventListener('keydown', event => {
