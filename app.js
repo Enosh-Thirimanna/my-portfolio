@@ -89,6 +89,20 @@ document.querySelector('#copy').onclick = async () => {
     message.textContent = 'Email selected. Use Copy on your device.';
   }
 };
+// DAY5
+const theme = document.querySelector('#theme');
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  theme.setAttribute('aria-pressed', String(dark));
+  theme.textContent = dark ? 'Light' : 'Dark';
+}
+let preferred = 'dark';
+try { preferred = localStorage.getItem('dpTheme') || preferred; } catch {}
+applyTheme(preferred === 'dark');
+theme.onclick = () => {
+  applyTheme(document.documentElement.dataset.theme !== 'dark');
+  try { localStorage.setItem('dpTheme', document.documentElement.dataset.theme); } catch {}
+};
 
 // Scroll feedback without hiding content when animations are disabled.
 const progress = document.querySelector('#progress');
@@ -313,3 +327,12 @@ portrait.onpointerleave = () => {
   portrait.style.removeProperty('--dx');
   portrait.style.removeProperty('--dy');
 };
+
+// Do not intercept typing inside the email form or an open dialog.
+document.addEventListener('keydown', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.target.matches('input,textarea,select') || document.querySelector('dialog[open]')) return;
+  if (event.key === '/') {
+    event.preventDefault();
+    document.querySelector('#findProject').focus();
+  }
+});
